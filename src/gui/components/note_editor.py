@@ -329,10 +329,12 @@ class NoteEditor(ttk.Frame):
 
     def _show_autocomplete(self, candidates: list[str]) -> None:
         self._popup_candidates = candidates
+        self.text.see(tk.INSERT)
         bbox = self.text.bbox(tk.INSERT)
-        if not bbox:
-            return
-        bx, by, _bw, bh = bbox
+        if bbox:
+            bx, by, _bw, bh = bbox
+        else:
+            bx, by, _bw, bh = 16, 28, 0, 18
         screen_x = self.text.winfo_rootx() + bx
         screen_y = self.text.winfo_rooty() + by + bh + 4
 

@@ -128,8 +128,10 @@ class GraphCanvas(ttk.Frame):
 
     def reset_view(self, redraw: bool = True) -> None:
         """Fit all graph nodes neatly inside the visible canvas viewport."""
-        cw = max(100, self.canvas.winfo_width())
-        ch = max(100, self.canvas.winfo_height())
+        raw_w = self.canvas.winfo_width()
+        raw_h = self.canvas.winfo_height()
+        cw = raw_w if raw_w > 10 else 640
+        ch = raw_h if raw_h > 10 else 480
 
         if self._graph is None or not self._graph.nodes:
             self._zoom = 1.0
@@ -146,9 +148,9 @@ class GraphCanvas(ttk.Frame):
 
         span_x = max(80.0, max_x - min_x)
         span_y = max(80.0, max_y - min_y)
-        pad = 64.0
-        zoom_x = (cw - 2 * pad) / span_x
-        zoom_y = (ch - 2 * pad) / span_y
+        pad = min(64.0, cw * 0.12, ch * 0.12)
+        zoom_x = max(self.MIN_ZOOM, (cw - 2 * pad) / span_x)
+        zoom_y = max(self.MIN_ZOOM, (ch - 2 * pad) / span_y)
         self._zoom = max(self.MIN_ZOOM, min(1.5, min(zoom_x, zoom_y)))
 
         center_wx = (min_x + max_x) * 0.5

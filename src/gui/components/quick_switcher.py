@@ -88,7 +88,9 @@ class QuickSwitcherDialog(tk.Toplevel):
         self.entry.bind("<Return>", self._confirm_selection)
         self.listbox.bind("<Double-Button-1>", self._confirm_selection)
         self.listbox.bind("<Return>", self._confirm_selection)
-        self.bind("<Escape>", lambda _e: self.destroy())
+        self.bind("<Escape>", self._dismiss)
+        self.entry.bind("<Escape>", self._dismiss)
+        self.listbox.bind("<Escape>", self._dismiss)
 
         self._refresh_results()
         self.grab_set()
@@ -158,4 +160,9 @@ class QuickSwitcherDialog(tk.Toplevel):
             title = self._create_option_title
             self.destroy()
             self._on_create_note(title)
+        return "break"
+
+    def _dismiss(self, _event: tk.Event[tk.Misc] | None = None) -> str:
+        """Close the Quick Switcher modal cleanly."""
+        self.destroy()
         return "break"
